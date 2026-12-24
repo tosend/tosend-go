@@ -211,6 +211,10 @@ type DNSRecord struct {
 	Content  string `json:"content"`
 	TTL      string `json:"TTL"`
 	Priority string `json:"priority"`
+	// Status says whether toSend finds the record in DNS: "found", "missing",
+	// or "unknown" when the lookup failed. Empty for a paused or banned domain.
+	// The answer is at most 60 seconds old.
+	Status string `json:"status,omitempty"`
 }
 
 // DomainDetail is a domain plus the DNS records to publish.
